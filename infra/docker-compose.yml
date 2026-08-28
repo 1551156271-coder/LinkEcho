@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: linkecho-postgres
+    environment:
+      POSTGRES_DB: linkecho
+      POSTGRES_USER: linkecho
+      POSTGRES_PASSWORD: linkecho_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linkecho -d linkecho"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

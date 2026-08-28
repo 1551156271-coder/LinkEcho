@@ -1,0 +1,20 @@
+[project]
+name = "linkecho-rag-service"
+version = "0.1.0"
+description = "RAG service for the LinkEcho writing tool"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<0.116",
+  "psycopg[binary]>=3.2,<3.3",
+  "sqlalchemy>=2.0,<2.1",
+  "uvicorn[standard]>=0.30,<0.31",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27,<0.28",
+  "pytest>=8,<9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

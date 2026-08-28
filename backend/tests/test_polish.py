@@ -1,0 +1,57 @@
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+from sqlalchemy.pool import StaticPool
+
+from app.corpus import CorpusRecord, import_passages
+from app.main import create_app
+from app.models import Base
+
+
+class FakeDeepSeekClient:
+    def __init__(self) -> None:
+        self.passages = []
+
+    def polish(self, text, passages, style_profile):
+        self.passages = passages
+        return {
+            "polishedText": "傍晚的风慢慢落下来，我想起远方的父亲。",
+            "changeNotes": ["补入了可感知的环境细节。"],
+        }
+
+
+def test_polish_resolves_passage_ids_on_server_and_returns_attribution():
+    engine = create_engine(
+        "sqlite+pysqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    with Session(engine) as session:
+        import_passages(
+            session,
+            [
+                CorpusRecord(
+                    external_id="zhu-ziqing-beiying-001",
+                    work_title="背影",
+                    author="朱自清",
+                    language="zh-Hans",
+                    source_url="https://example.test/beiying",
+                    source_line=1,
+                    text="我最不能忘记的是他的背影。",
+                )
+            ],
+        )
+
+    client = FakeDeepSeekClient()
+    app = create_app(engine)
+    app.state.deepseek_client = client
+    response = TestClient(app).post(
+        "/api/polish",
+        json={"text": "我想父亲。", "passageIds": [1]},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["polishedText"] == "傍晚的风慢慢落下来，我想起远方的父亲。"
+    assert response.json()["sources"][0]["id"] == 1
+    assert client.passages[0].external_id == "zhu-ziqing-beiying-001"

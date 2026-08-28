@@ -1,0 +1,357 @@
+{
+  "author": "朱自清",
+  "works": [
+    {
+      "title": "匆匆",
+      "status": "ok",
+      "revision": 2570968,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%8C%86%E5%8C%86",
+      "paragraph_count": 5,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歌聲",
+      "status": "ok",
+      "revision": 2570953,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%8C%E8%81%B2",
+      "paragraph_count": 5,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "春 (朱自清)",
+      "status": "ok",
+      "revision": 2556098,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%98%A5%20%28%E6%9C%B1%E8%87%AA%E6%B8%85%29",
+      "paragraph_count": 10,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "溫州的蹤跡",
+      "status": "ok",
+      "revision": 2588575,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%BA%AB%E5%B7%9E%E7%9A%84%E8%B9%A4%E8%B7%A1",
+      "paragraph_count": 16,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "槳聲燈影裏的秦淮河",
+      "status": "ok",
+      "revision": 2371866,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%A7%B3%E8%81%B2%E7%87%88%E5%BD%B1%E8%A3%8F%E7%9A%84%E7%A7%A6%E6%B7%AE%E6%B2%B3",
+      "paragraph_count": 9,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "航船中的文明",
+      "status": "ok",
+      "revision": 2551015,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E8%88%AA%E8%88%B9%E4%B8%AD%E7%9A%84%E6%96%87%E6%98%8E",
+      "paragraph_count": 7,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "背影",
+      "status": "ok",
+      "revision": 2570094,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E8%83%8C%E5%BD%B1",
+      "paragraph_count": 6,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "女人",
+      "status": "ok",
+      "revision": 8732413,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%A5%B3%E4%BA%BA",
+      "paragraph_count": 8,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "白種人——上帝的驕子",
+      "status": "ok",
+      "revision": 2551024,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E7%99%BD%E7%A8%AE%E4%BA%BA%E2%80%94%E2%80%94%E4%B8%8A%E5%B8%9D%E7%9A%84%E9%A9%95%E5%AD%90",
+      "paragraph_count": 6,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "阿河",
+      "status": "ok",
+      "revision": 2634172,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E9%98%BF%E6%B2%B3",
+      "paragraph_count": 57,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "飄零",
+      "status": "ok",
+      "revision": 1568578,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E9%A3%84%E9%9B%B6",
+      "paragraph_count": 1,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "荷塘月色",
+      "status": "ok",
+      "revision": 2570152,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E8%8D%B7%E5%A1%98%E6%9C%88%E8%89%B2",
+      "paragraph_count": 12,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "一封信",
+      "status": "ok",
+      "revision": 2570939,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E4%B8%80%E5%B0%81%E4%BF%A1",
+      "paragraph_count": 10,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "儿女",
+      "status": "ok",
+      "revision": 2571645,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%84%BF%E5%A5%B3",
+      "paragraph_count": 7,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "旅行雜記",
+      "status": "ok",
+      "revision": 2571722,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%97%85%E8%A1%8C%E9%9B%9C%E8%A8%98",
+      "paragraph_count": 12,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "說夢",
+      "status": "ok",
+      "revision": 2011663,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E8%AA%AA%E5%A4%A2",
+      "paragraph_count": 5,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "海行雜記",
+      "status": "ok",
+      "revision": 2551022,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%B5%B7%E8%A1%8C%E9%9B%9C%E8%A8%98",
+      "paragraph_count": 12,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/威尼斯",
+      "status": "ok",
+      "revision": 2568440,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E5%A8%81%E5%B0%BC%E6%96%AF",
+      "paragraph_count": 9,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/佛羅倫司",
+      "status": "ok",
+      "revision": 2568442,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E4%BD%9B%E7%BE%85%E5%80%AB%E5%8F%B8",
+      "paragraph_count": 9,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/羅馬",
+      "status": "ok",
+      "revision": 2569733,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E7%BE%85%E9%A6%AC",
+      "paragraph_count": 19,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/滂卑故城",
+      "status": "ok",
+      "revision": 2569734,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E6%BB%82%E5%8D%91%E6%95%85%E5%9F%8E",
+      "paragraph_count": 7,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/瑞士",
+      "status": "ok",
+      "revision": 2569923,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E7%91%9E%E5%A3%AB",
+      "paragraph_count": 11,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/荷蘭",
+      "status": "ok",
+      "revision": 2569931,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E8%8D%B7%E8%98%AD",
+      "paragraph_count": 9,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/柏林",
+      "status": "ok",
+      "revision": 2568443,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E6%9F%8F%E6%9E%97",
+      "paragraph_count": 9,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/德瑞司登",
+      "status": "ok",
+      "revision": 2568526,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E5%BE%B7%E7%91%9E%E5%8F%B8%E7%99%BB",
+      "paragraph_count": 5,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/萊茵河",
+      "status": "ok",
+      "revision": 2569740,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E8%90%8A%E8%8C%B5%E6%B2%B3",
+      "paragraph_count": 13,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/巴黎",
+      "status": "ok",
+      "revision": 2572677,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E5%B7%B4%E9%BB%8E",
+      "paragraph_count": 30,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "歐遊雜記/西行通訊",
+      "status": "ok",
+      "revision": 2634222,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%AD%90%E9%81%8A%E9%9B%9C%E8%A8%98%2F%E8%A5%BF%E8%A1%8C%E9%80%9A%E8%A8%8A",
+      "paragraph_count": 22,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "揚州的夏日",
+      "status": "ok",
+      "revision": 2571782,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%8F%9A%E5%B7%9E%E7%9A%84%E5%A4%8F%E6%97%A5",
+      "paragraph_count": 6,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "看花 (朱自清)",
+      "status": "ok",
+      "revision": 2588545,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E7%9C%8B%E8%8A%B1%20%28%E6%9C%B1%E8%87%AA%E6%B8%85%29",
+      "paragraph_count": 6,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "給亡婦",
+      "status": "ok",
+      "revision": 8732414,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E7%B5%A6%E4%BA%A1%E5%A9%A6",
+      "paragraph_count": 5,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "你我",
+      "status": "ok",
+      "revision": 2573017,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E4%BD%A0%E6%88%91",
+      "paragraph_count": 22,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "冬天",
+      "status": "ok",
+      "revision": 2571794,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%86%AC%E5%A4%A9",
+      "paragraph_count": 4,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "南京",
+      "status": "ok",
+      "revision": 2571827,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%8D%97%E4%BA%AC",
+      "paragraph_count": 13,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "潭柘寺戒壇寺",
+      "status": "ok",
+      "revision": 2571831,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E6%BD%AD%E6%9F%98%E5%AF%BA%E6%88%92%E5%A3%87%E5%AF%BA",
+      "paragraph_count": 9,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/三家書店",
+      "status": "ok",
+      "revision": 2574375,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E4%B8%89%E5%AE%B6%E6%9B%B8%E5%BA%97",
+      "paragraph_count": 12,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/乞丐",
+      "status": "ok",
+      "revision": 2576398,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E4%B9%9E%E4%B8%90",
+      "paragraph_count": 9,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/公園",
+      "status": "ok",
+      "revision": 2576064,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E5%85%AC%E5%9C%92",
+      "paragraph_count": 17,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/加爾東尼市場",
+      "status": "ok",
+      "revision": 2574292,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E5%8A%A0%E7%88%BE%E6%9D%B1%E5%B0%BC%E5%B8%82%E5%A0%B4",
+      "paragraph_count": 5,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/博物院",
+      "status": "ok",
+      "revision": 2576393,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E5%8D%9A%E7%89%A9%E9%99%A2",
+      "paragraph_count": 11,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/吃的",
+      "status": "ok",
+      "revision": 2576396,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E5%90%83%E7%9A%84",
+      "paragraph_count": 8,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/房東太太",
+      "status": "ok",
+      "revision": 2576404,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E6%88%BF%E6%9D%B1%E5%A4%AA%E5%A4%AA",
+      "paragraph_count": 13,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/文人宅",
+      "status": "ok",
+      "revision": 2574287,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E6%96%87%E4%BA%BA%E5%AE%85",
+      "paragraph_count": 14,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    },
+    {
+      "title": "倫敦雜記/聖誕節",
+      "status": "ok",
+      "revision": 2574376,
+      "source_url": "https://zh.wikisource.org/zh-hans/%E5%80%AB%E6%95%A6%E9%9B%9C%E8%A8%98%2F%E8%81%96%E8%AA%95%E7%AF%80",
+      "paragraph_count": 8,
+      "license_note": "页面授权栏标注为 Public domain；维基文库文字按 CC BY-SA 4.0 提供。"
+    }
+  ]
+}

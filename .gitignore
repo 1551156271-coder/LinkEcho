@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+node_modules/
+.next/
+frontend/.env.local
+frontend/.git/
+
+.env
+*.egg-info/
+
+postgres-data/
