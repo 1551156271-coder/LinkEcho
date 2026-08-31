@@ -11,6 +11,15 @@ from app.models import Passage
 
 
 PolishMode = Literal["light", "deep", "rewrite"]
+MAX_CHANGE_NOTES = 3
+REDUNDANT_CHANGE_NOTE_MARKERS = (
+    "保留",
+    "未作改动",
+    "未改动",
+    "没有改动",
+    "无需修改",
+    "无实质修改",
+)
 
 MODE_CONSTRAINTS: dict[PolishMode, list[str]] = {
     "light": [
@@ -41,6 +50,23 @@ class DeepSeekConfigurationError(DeepSeekError):
 class DeepSeekResponse(BaseModel):
     polishedText: str = Field(min_length=1)
     changeNotes: list[str]
+
+
+def normalize_change_notes(notes: list[str]) -> list[str]:
+    """Keep the short, substantive edit summary shown to the user."""
+    normalized: list[str] = []
+    for note in notes:
+        cleaned = note.strip()
+        if (
+            not cleaned
+            or any(marker in cleaned for marker in REDUNDANT_CHANGE_NOTE_MARKERS)
+            or cleaned in normalized
+        ):
+            continue
+        normalized.append(cleaned)
+        if len(normalized) == MAX_CHANGE_NOTES:
+            break
+    return normalized
 
 
 def _length_guidance(text: str) -> str:
@@ -82,6 +108,9 @@ def build_polish_prompt(
             "以当代自然中文输出，不虚构用户未提供的事实。",
             _length_guidance(text),
             *MODE_CONSTRAINTS[mode],
+            "changeNotes 仅列 1～3 条真正影响表达的修改；没有实质修改时返回空数组。"
+            "禁止写“保留”“未改动”“未作改动”，也不要逐句列出没有修改的内容。"
+            "除非影响理解，不要说明纯标点、全半角或引号等机械调整。",
             "只输出 JSON：polishedText 字符串与 changeNotes 字符串数组。",
         ],
         "style_profile": style_profile,
@@ -127,4 +156,7 @@ class DeepSeekClient:
             result = DeepSeekResponse.model_validate_json(content)
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError, ValidationError) as error:
             raise DeepSeekError("DeepSeek returned an invalid response") from error
-        return result.model_dump()
+        return {
+            "polishedText": result.polishedText,
+            "changeNotes": normalize_change_notes(result.changeNotes),
+        }

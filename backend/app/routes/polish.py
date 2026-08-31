@@ -14,6 +14,7 @@ from app.llm.deepseek import (
     DeepSeekConfigurationError,
     DeepSeekError,
     PolishMode,
+    normalize_change_notes,
 )
 from app.models import Passage
 
@@ -80,7 +81,7 @@ def polish(payload: PolishRequest, request: Request) -> PolishResponse:
         raise HTTPException(status_code=502, detail=str(error)) from error
     return PolishResponse(
         polishedText=result["polishedText"],
-        changeNotes=result["changeNotes"],
+        changeNotes=normalize_change_notes(result["changeNotes"]),
         sources=[
             Source(
                 id=passage.id,

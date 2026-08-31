@@ -68,6 +68,14 @@ def test_polish_prompt_prevents_short_text_expansion_in_deeper_modes(mode, expec
     assert expected_guidance in "\n".join(prompt["constraints"])
 
 
+def test_polish_prompt_limits_change_notes_to_substantive_edits():
+    prompt = build_polish_prompt("原文", [], {}, mode="light")
+
+    constraints = "\n".join(prompt["constraints"])
+    assert "仅列 1～3 条真正影响表达的修改" in constraints
+    assert "禁止写“保留”“未改动”“未作改动”" in constraints
+
+
 def test_deepseek_sends_selected_rewrite_mode(monkeypatch):
     response = httpx.Response(
         200,

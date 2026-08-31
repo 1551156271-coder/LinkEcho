@@ -92,3 +92,55 @@ def test_polish_rejects_unknown_rewrite_mode():
     )
 
     assert response.status_code == 422
+
+
+class VerboseFakeDeepSeekClient:
+    def polish(self, text, passages, style_profile, *, mode):
+        return {
+            "polishedText": "润色后的文字。",
+            "changeNotes": [
+                "保留原文，未作改动。",
+                "调整了开头的叙述节奏。",
+                "删去重复表述，使语意更凝练。",
+                "重组了转折句，增强上下文衔接。",
+                "收束语气，使情绪表达更克制。",
+            ],
+        }
+
+
+def test_polish_removes_redundant_notes_and_limits_the_response_to_three():
+    engine = create_engine(
+        "sqlite+pysqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    with Session(engine) as session:
+        import_passages(
+            session,
+            [
+                CorpusRecord(
+                    external_id="zhu-ziqing-hehua-001",
+                    work_title="荷塘月色",
+                    author="朱自清",
+                    language="zh-Hans",
+                    source_url="https://example.test/hehua",
+                    source_line=1,
+                    text="曲曲折折的荷塘上面，弥望的是田田的叶子。",
+                )
+            ],
+        )
+
+    app = create_app(engine)
+    app.state.deepseek_client = VerboseFakeDeepSeekClient()
+    response = TestClient(app).post(
+        "/api/polish",
+        json={"text": "我想起了从前。", "passageIds": [1]},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["changeNotes"] == [
+        "调整了开头的叙述节奏。",
+        "删去重复表述，使语意更凝练。",
+        "重组了转折句，增强上下文衔接。",
+    ]
