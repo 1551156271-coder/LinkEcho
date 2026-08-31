@@ -5,7 +5,10 @@ description = "RAG service for the LinkEcho writing tool"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<0.116",
+  "starlette>=0.40,<0.42",
+  "pgvector>=0.3,<0.4",
   "psycopg[binary]>=3.2,<3.3",
+  "sentence-transformers>=3,<4",
   "sqlalchemy>=2.0,<2.1",
   "uvicorn[standard]>=0.30,<0.31",
 ]
@@ -18,3 +21,5 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = [".", ".."]
+markers = ["integration: requires a running PostgreSQL with the pgvector extension"]

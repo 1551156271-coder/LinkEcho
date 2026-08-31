@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from typing import Annotated
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
@@ -8,7 +9,12 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.llm.deepseek import DeepSeekClient
+from app.llm.deepseek import (
+    DeepSeekClient,
+    DeepSeekConfigurationError,
+    DeepSeekError,
+    PolishMode,
+)
 from app.models import Passage
 
 
@@ -18,7 +24,8 @@ STYLE_PROFILE_PATH = Path(__file__).resolve().parents[3] / "data" / "zhuziqing" 
 
 class PolishRequest(BaseModel):
     text: str = Field(max_length=3000)
-    passageIds: list[int] = Field(min_length=1, max_length=3)
+    passageIds: list[Annotated[int, Field(gt=0)]] = Field(min_length=1, max_length=3)
+    mode: PolishMode = "light"
 
     @field_validator("text")
     @classmethod
@@ -26,6 +33,13 @@ class PolishRequest(BaseModel):
         if not value.strip():
             raise ValueError("text must not be blank")
         return value.strip()
+
+    @field_validator("passageIds")
+    @classmethod
+    def passage_ids_must_be_unique(cls, value: list[int]) -> list[int]:
+        if len(value) != len(set(value)):
+            raise ValueError("passageIds must be unique")
+        return value
 
 
 class Source(BaseModel):
@@ -57,9 +71,13 @@ def polish(payload: PolishRequest, request: Request) -> PolishResponse:
     selected = [by_id[passage_id] for passage_id in payload.passageIds]
     client = getattr(request.app.state, "deepseek_client", None) or DeepSeekClient()
     try:
-        result = client.polish(payload.text, selected, _load_style_profile())
-    except RuntimeError as error:
+        result = client.polish(
+            payload.text, selected, _load_style_profile(), mode=payload.mode
+        )
+    except DeepSeekConfigurationError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
+    except DeepSeekError as error:
+        raise HTTPException(status_code=502, detail=str(error)) from error
     return PolishResponse(
         polishedText=result["polishedText"],
         changeNotes=result["changeNotes"],

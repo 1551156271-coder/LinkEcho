@@ -11,9 +11,11 @@ from app.models import Base
 class FakeDeepSeekClient:
     def __init__(self) -> None:
         self.passages = []
+        self.mode = None
 
-    def polish(self, text, passages, style_profile):
+    def polish(self, text, passages, style_profile, *, mode):
         self.passages = passages
+        self.mode = mode
         return {
             "polishedText": "傍晚的风慢慢落下来，我想起远方的父亲。",
             "changeNotes": ["补入了可感知的环境细节。"],
@@ -48,10 +50,45 @@ def test_polish_resolves_passage_ids_on_server_and_returns_attribution():
     app.state.deepseek_client = client
     response = TestClient(app).post(
         "/api/polish",
-        json={"text": "我想父亲。", "passageIds": [1]},
+        json={"text": "我想父亲。", "passageIds": [1], "mode": "deep"},
     )
 
     assert response.status_code == 200
     assert response.json()["polishedText"] == "傍晚的风慢慢落下来，我想起远方的父亲。"
     assert response.json()["sources"][0]["id"] == 1
     assert client.passages[0].external_id == "zhu-ziqing-beiying-001"
+    assert client.mode == "deep"
+
+
+def test_polish_rejects_duplicate_passage_ids():
+    engine = create_engine(
+        "sqlite+pysqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    app = create_app(engine)
+
+    response = TestClient(app).post(
+        "/api/polish",
+        json={"text": "我想父亲。", "passageIds": [1, 1]},
+    )
+
+    assert response.status_code == 422
+
+
+def test_polish_rejects_unknown_rewrite_mode():
+    engine = create_engine(
+        "sqlite+pysqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    app = create_app(engine)
+
+    response = TestClient(app).post(
+        "/api/polish",
+        json={"text": "我想父亲。", "passageIds": [1], "mode": "strongest"},
+    )
+
+    assert response.status_code == 422

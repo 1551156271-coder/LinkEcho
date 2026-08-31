@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.embeddings import DEFAULT_EMBEDDING_DIMENSION, EmbeddingClient
 from app.models import Passage
 
 
@@ -19,15 +20,42 @@ class CorpusRecord(BaseModel):
     text: str = Field(min_length=1)
 
 
-def import_passages(session: Session, records: list[CorpusRecord]) -> int:
+def import_passages(
+    session: Session,
+    records: list[CorpusRecord],
+    *,
+    embedder: EmbeddingClient | None = None,
+) -> int:
     """Insert approved corpus records once, keyed by immutable external IDs."""
-    inserted = 0
+    if not records:
+        return 0
+    external_ids = [record.external_id for record in records]
+    existing_ids = set(
+        session.scalars(
+            select(Passage.external_id).where(Passage.external_id.in_(external_ids))
+        ).all()
+    )
+    new_records = []
+    seen_ids: set[str] = set()
     for record in records:
-        existing = session.scalar(
-            select(Passage.id).where(Passage.external_id == record.external_id)
-        )
-        if existing is not None:
+        if record.external_id in existing_ids or record.external_id in seen_ids:
             continue
+        seen_ids.add(record.external_id)
+        new_records.append(record)
+
+    embeddings = (
+        embedder.encode([record.text for record in new_records])
+        if embedder and new_records
+        else []
+    )
+    if embedder and len(embeddings) != len(new_records):
+        raise ValueError("embedding client returned an unexpected number of vectors")
+    if embedder and any(len(vector) != DEFAULT_EMBEDDING_DIMENSION for vector in embeddings):
+        raise ValueError(
+            f"embedding vectors must have {DEFAULT_EMBEDDING_DIMENSION} dimensions"
+        )
+
+    for index, record in enumerate(new_records):
         session.add(
             Passage(
                 external_id=record.external_id,
@@ -37,8 +65,8 @@ def import_passages(session: Session, records: list[CorpusRecord]) -> int:
                 source_url=record.source_url,
                 source_line=record.source_line,
                 text=record.text,
+                embedding=embeddings[index] if embedder else None,
             )
         )
-        inserted += 1
     session.commit()
-    return inserted
+    return len(new_records)

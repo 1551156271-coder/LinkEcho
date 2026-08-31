@@ -13,5 +13,7 @@ router = APIRouter(prefix="/api", tags=["retrieval"])
 @router.post("/retrieve", response_model=RetrieveResponse)
 def retrieve(payload: RetrieveRequest, request: Request) -> RetrieveResponse:
     with Session(request.app.state.db_engine) as session:
-        candidates = retrieve_candidates(session, payload.text)
+        candidates = retrieve_candidates(
+            session, payload.text, getattr(request.app.state, "embedding_client", None)
+        )
     return RetrieveResponse(candidates=candidates)

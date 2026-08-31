@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 
 node_modules/
+.pnpm-store/
 .next/
 frontend/.env.local
 frontend/.git/

@@ -12,7 +12,8 @@ sys.path.insert(0, str(BACKEND_DIR))
 from sqlalchemy.orm import Session  # noqa: E402
 
 from app.corpus import CorpusRecord, import_passages  # noqa: E402
-from app.db import create_db_engine  # noqa: E402
+from app.db import create_db_engine, ensure_pgvector_extension  # noqa: E402
+from app.embeddings import BGEEmbeddingClient  # noqa: E402
 from app.models import Base  # noqa: E402
 
 
@@ -33,9 +34,12 @@ def load_records(path: Path) -> list[CorpusRecord]:
 
 def main() -> None:
     engine = create_db_engine()
+    ensure_pgvector_extension(engine)
     Base.metadata.create_all(engine)
     with Session(engine) as session:
-        inserted = import_passages(session, load_records(CORPUS_PATH))
+        inserted = import_passages(
+            session, load_records(CORPUS_PATH), embedder=BGEEmbeddingClient()
+        )
     print(f"Imported {inserted} Zhu Ziqing passages.")
 
 

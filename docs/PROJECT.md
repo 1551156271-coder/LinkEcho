@@ -53,11 +53,23 @@ Python 语料导入脚本
 - 前端：`pnpm.cmd --dir frontend dev`
 - 后端：`.\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir backend --reload --port 8000`
 - 数据库：`docker compose -f infra/docker-compose.yml up -d`
-- 导入语料：`.\\.venv\\Scripts\\python.exe scripts\\import_zhuziqing.py`
-- 后端测试：`.\\.venv\\Scripts\\python.exe -m pytest backend/tests -q`
+- 安装后端依赖：`C:\\python\\python.exe -m pip install -e "backend[dev]"`
+- 导入语料：`C:\\python\\python.exe scripts\\import_zhuziqing.py`
+- 后端测试：`C:\\python\\python.exe -m pytest backend/tests -q --basetemp .pytest-tmp`
 - 前端检查：`pnpm.cmd --dir frontend lint`
 
 Windows PowerShell 当前的 `npm.ps1` 不可用；统一使用 `pnpm.cmd` 或 `npm.cmd`，不要使用裸 `npm`。
+
+首次导入会按 `EMBEDDING_MODEL` 下载 BGE-small 模型；默认模型为
+`BAAI/bge-small-zh-v1.5`，输出 512 维向量。单元测试使用 SQLite 和 fake
+embedder，不需要 Docker；真实向量检索则需要先启动 Docker Desktop：
+
+```powershell
+docker compose -f infra/docker-compose.yml up -d
+C:\\python\\python.exe scripts\\import_zhuziqing.py
+$env:LINKECHO_RUN_PGVECTOR_TESTS = "1"
+C:\\python\\python.exe -m pytest backend/tests/test_pgvector_integration.py -q --basetemp .pytest-tmp
+```
 
 ## 7. 里程碑与状态
 
@@ -65,13 +77,14 @@ Windows PowerShell 当前的 `npm.ps1` 不可用；统一使用 `pnpm.cmd` 或 `
 |---|---|---|
 | P0 | 朱自清试验语料、风格档案、项目文档 | 已完成 |
 | P1 | Docker 数据库、FastAPI 健康检查与数据模型 | 已完成（待本机 Docker daemon 启动后做真实库验证） |
-| P2 | 语料导入与检索 API | 已完成（单元测试使用内存数据库） |
+| P2 | 语料导入与检索 API | 已完成（PostgreSQL 使用 BGE + pgvector；SQLite 测试保留字符重叠 fallback） |
 | P3 | Next.js 两阶段写作界面 | 已完成（基础交互） |
-| P4 | DeepSeek 编排、端到端验证与部署说明 | 进行中 |
+| P4 | DeepSeek 编排、端到端验证与部署说明 | 进行中（链路已接入，待本机依赖、Docker 与 API key 验证） |
 
 ## 8. 当前风险与下一步
 
 - 当前库已扩充为 494 个段落、覆盖 44 个朱自清作品页；仍需继续人工审核段落边界、补充题材标签并复核来源与许可后再公开部署。
-- DeepSeek 的生成模型与嵌入模型应经由独立适配器配置，避免耦合供应商。
-- 本机 Docker daemon 当前未启动，因此还没有执行 PostgreSQL 实例的真实导入；启动 Docker Desktop 后按上方命令即可继续。
-- 下一步：配置 `DEEPSEEK_API_KEY`，启动数据库并做真实的检索→润色端到端验证。
+- DeepSeek 的生成模型与嵌入模型经由独立适配器配置，避免耦合供应商。
+- 本次检查发现仓库根目录运行 pytest 时可能导入同级 PatchPilot 的 `app` 包；已在 backend 测试配置中固定路径。
+- 本次环境的全局 `starlette 1.6.0` 与项目 `fastapi 0.115.6` 不兼容；项目已将 Starlette 约束为 `>=0.40,<0.42`，但当前环境因 usage limit 未能完成依赖切换。
+- 本次已通过 7 个不依赖 FastAPI 路由或 Docker 的 focused backend tests、Python compileall 和前端 lint；真实 pgvector/DeepSeek 端到端验证仍待安装兼容依赖、启动 Docker 并配置 `DEEPSEEK_API_KEY`。
